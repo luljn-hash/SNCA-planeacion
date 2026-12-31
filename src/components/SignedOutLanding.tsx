@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, GitBranch, CalendarRange, Table2 } from 'lucide-react';
+import studioDeskImg from '../assets/images/curatorial_studio_desk_1798739089176.jpg';
 
 interface SignedOutLandingProps {
   onSignIn: () => void;
@@ -139,7 +140,7 @@ export function SignedOutLanding({
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E4E4E0] bg-white">
               {!imgFailed ? (
                 <img
-                  src="/src/assets/images/curatorial_studio_desk_1798739089176.jpg"
+                  src={studioDeskImg}
                   alt="Mesa de trabajo curatorial con planos arquitectónicos, cuaderno de bocetos y carpeta azul en una galería luminosa"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
