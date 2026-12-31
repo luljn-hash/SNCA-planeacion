@@ -1,0 +1,6 @@
+{
+  "name": "Cuaderno de Exposición",
+  "description": "Planificador curatorial y educativo para proyectos artísticos complejos con cronograma anual, mapa de nodos, modo síndrome del estudiante, hábitos, lecturas y sincronización bidireccional con Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
