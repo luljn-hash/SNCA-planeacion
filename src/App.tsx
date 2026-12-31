@@ -60,6 +60,7 @@ import { ConfirmDialog } from './components/ConfirmDialog';
 
 const STORAGE_KEY_PROJECT = 'cuaderno_exposicion_project_v1';
 const STORAGE_KEY_SHEET = 'cuaderno_exposicion_sheet_v1';
+const STORAGE_KEY_LOCAL_MODE = 'cuaderno_exposicion_local_mode_v1';
 
 const NAV_ITEMS: Array<{ id: ActiveView; label: string }> = [
   { id: 'timeline', label: 'Cronograma' },
@@ -112,7 +113,13 @@ export default function App() {
   // Auth state (gated per workspace-integration guidelines)
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [needsAuth, setNeedsAuth] = useState(true);
-  const [localMode, setLocalMode] = useState(false);
+  const [localMode, setLocalMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY_LOCAL_MODE) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
@@ -191,6 +198,19 @@ export default function App() {
     }
   }, [connection]);
 
+  // Persist local mode preference so reloads stay inside the workspace
+  useEffect(() => {
+    try {
+      if (localMode) {
+        localStorage.setItem(STORAGE_KEY_LOCAL_MODE, 'true');
+      } else {
+        localStorage.removeItem(STORAGE_KEY_LOCAL_MODE);
+      }
+    } catch {
+      // Ignore quota errors
+    }
+  }, [localMode]);
+
   // Initialize Firebase auth listener
   useEffect(() => {
     const unsubscribe = initAuth(
@@ -245,17 +265,17 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [history.length, handleUndo]);
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (forceConsent = false) => {
     setIsSigningIn(true);
     setAuthNotice(null);
     setSyncError(null);
     try {
-      const result = await googleSignIn();
+      const result = await googleSignIn(forceConsent);
       setUser(result.user);
       setAccessToken(result.accessToken);
       setNeedsAuth(false);
       setLocalMode(false);
-      showToast(`Sesión iniciada como ${result.user.email || 'Google'}.`);
+      showToast(`Sesión conectada como ${result.user.email || 'Google'}.`);
     } catch {
       setAuthNotice(
         'No se pudo completar el inicio de sesión con Google. Permite las ventanas emergentes e inténtalo de nuevo.'
@@ -715,7 +735,7 @@ export default function App() {
   if (needsAuth && !localMode) {
     return (
       <SignedOutLanding
-        onSignIn={handleSignIn}
+        onSignIn={() => handleSignIn(false)}
         onContinueLocal={() => {
           setLocalMode(true);
           setActiveView('timeline');
@@ -879,6 +899,8 @@ export default function App() {
                   ? `Sheets: ${connection.spreadsheetTitle}`
                   : accessToken
                   ? 'Sin hoja vinculada'
+                  : user
+                  ? 'Sheets pendiente de reactivar'
                   : 'Modo local (sin Sheets)'}
               </span>
             </button>
@@ -895,7 +917,7 @@ export default function App() {
             ) : (
               <button
                 type="button"
-                onClick={handleSignIn}
+                onClick={() => handleSignIn(false)}
                 className="whitespace-nowrap font-medium text-[#1D3E78] hover:underline"
               >
                 Conectar Google
@@ -1038,7 +1060,7 @@ export default function App() {
             syncError={syncError}
             syncNotice={syncNotice}
             pendingDiff={pendingDiff}
-            onSignIn={handleSignIn}
+            onSignIn={() => handleSignIn(true)}
             onCreateSheet={handleCreateSheet}
             onLinkSheet={handleLinkSheet}
             onPreviewPull={handlePreviewPull}

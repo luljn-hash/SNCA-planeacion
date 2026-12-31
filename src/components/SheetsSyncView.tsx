@@ -144,10 +144,14 @@ export function SheetsSyncView({
           <div className="mt-6 flex flex-col items-start gap-4 rounded-md border border-[#E4E4E0] bg-[#FAFAFA] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-[#141413]">
-                Inicia sesión con Google para crear o vincular tu hoja
+                {userEmail
+                  ? `Sesión activa (${userEmail}) — reactiva el permiso de Google Sheets`
+                  : 'Inicia sesión con Google para crear o vincular tu hoja'}
               </p>
               <p className="mt-0.5 text-xs text-[#62625C]">
-                Solo solicitamos permiso para leer y editar hojas de Google Sheets cuando tú lo confirmas.
+                {userEmail
+                  ? 'Por seguridad, al recargar la página no guardamos el permiso temporal de Google Sheets en el navegador. Un clic lo reactiva sin perder tus cambios.'
+                  : 'Solo solicitamos permiso para leer y editar hojas de Google Sheets cuando tú lo confirmas.'}
               </p>
             </div>
             <button
@@ -176,7 +180,9 @@ export function SheetsSyncView({
                     />
                   </svg>
                 </span>
-                <span>Iniciar sesión con Google</span>
+                <span>
+                  {userEmail ? 'Reactivar Google Sheets' : 'Iniciar sesión con Google'}
+                </span>
               </span>
             </button>
           </div>
