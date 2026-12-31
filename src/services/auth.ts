@@ -17,7 +17,7 @@ const provider = new GoogleAuthProvider();
 for (const scope of SHEETS_SCOPES) {
   provider.addScope(scope);
 }
-provider.setCustomParameters({ prompt: 'select_account' });
+provider.setCustomParameters({ prompt: 'consent select_account' });
 
 let isSigningIn = false;
 // Access token is cached strictly in memory (never stored in localStorage/sessionStorage).

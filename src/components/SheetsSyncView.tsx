@@ -123,16 +123,14 @@ export function SheetsSyncView({
             className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#9E2A2B]/25 bg-[#FAEEEE] px-4 py-3 text-sm text-[#9E2A2B]"
           >
             <span>{syncError}</span>
-            {!hasGoogleToken && (
-              <button
-                type="button"
-                onClick={onSignIn}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#1D3E78] px-3 py-1.5 text-xs font-medium text-white"
-              >
-                <LogIn className="h-3.5 w-3.5" />
-                <span>Reconectar Google</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-[#1D3E78] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#16305E]"
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              <span>Reconectar Google</span>
+            </button>
           </div>
         )}
 

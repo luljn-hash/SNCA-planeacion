@@ -34,32 +34,64 @@ async function sheetsFetch<T>(
     },
   });
 
-  if (res.status === 401) {
-    throw new SheetsApiError(
-      'Tu sesión de Google expiró. Vuelve a iniciar sesión para sincronizar.',
-      401
-    );
-  }
-  if (res.status === 403) {
-    throw new SheetsApiError(
-      'No tienes permiso para acceder o editar esta hoja de cálculo. Verifica que sea tuya o esté compartida con tu cuenta.',
-      403
-    );
-  }
-  if (res.status === 404) {
-    throw new SheetsApiError(
-      'No se encontró la hoja de cálculo. Revisa el enlace o ID ingresado.',
-      404
-    );
-  }
   if (!res.ok) {
     let detail = '';
+    let reason = '';
     try {
       const errBody = await res.json();
       detail = errBody?.error?.message || '';
+      const firstDetail = Array.isArray(errBody?.error?.details)
+        ? errBody.error.details[0]
+        : null;
+      reason = firstDetail?.reason || errBody?.error?.errors?.[0]?.reason || '';
     } catch {
       detail = '';
+      reason = '';
     }
+
+    if (res.status === 401) {
+      throw new SheetsApiError(
+        'Tu sesión de Google expiró. Vuelve a iniciar sesión para sincronizar.',
+        401
+      );
+    }
+
+    if (res.status === 403) {
+      const combined = `${reason} ${detail}`.toLowerCase();
+      if (
+        combined.includes('scope') ||
+        combined.includes('insufficient')
+      ) {
+        throw new SheetsApiError(
+          'Falta otorgar permiso de Google Sheets. Vuelve a conectar tu cuenta y marca la casilla para ver, editar y crear hojas de cálculo.',
+          403
+        );
+      }
+      if (
+        combined.includes('service_disabled') ||
+        combined.includes('has not been used') ||
+        combined.includes('disabled')
+      ) {
+        throw new SheetsApiError(
+          `La API de Google Sheets está deshabilitada en el proyecto de Google Cloud. Habilítala en Google Cloud Console → APIs y servicios → Google Sheets API. (${detail})`,
+          403
+        );
+      }
+      throw new SheetsApiError(
+        detail
+          ? `Google Sheets rechazó el acceso (403): ${detail}`
+          : 'No tienes permiso para acceder o editar esta hoja de cálculo. Verifica que sea tuya o esté compartida con tu cuenta.',
+        403
+      );
+    }
+
+    if (res.status === 404) {
+      throw new SheetsApiError(
+        'No se encontró la hoja de cálculo. Revisa el enlace o ID ingresado.',
+        404
+      );
+    }
+
     throw new SheetsApiError(
       detail || `Error de Google Sheets (${res.status}).`,
       res.status
