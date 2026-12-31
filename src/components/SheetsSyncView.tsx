@@ -98,20 +98,20 @@ export function SheetsSyncView({
   return (
     <div className="space-y-6">
       {/* Main Google Sheets Connection Card */}
-      <section className="rounded-lg border border-[#E4E4E0] bg-white p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E4E0] pb-5">
+      <section className="rounded-lg border border-[#E4E4E0] bg-white p-6 dark:border-[#2A2F36] dark:bg-[#171A1F]">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E4E0] pb-5 dark:border-[#2A2F36]">
           <div>
-            <p className="text-xs text-[#62625C]">Sincronización bidireccional</p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-[#141413]">
+            <p className="text-xs text-[#62625C] dark:text-[#9B9E96]">Sincronización bidireccional</p>
+            <h2 className="mt-1 font-serif text-2xl font-semibold text-[#141413] dark:text-[#F0F0EC]">
               Google Sheets
             </h2>
-            <p className="mt-1 max-w-2xl text-sm text-[#62625C]">
+            <p className="mt-1 max-w-2xl text-sm text-[#62625C] dark:text-[#9B9E96]">
               Modifica fechas, estados, hábitos o lecturas directamente en tu hoja de cálculo y tráelos a la app, o empuja los cambios del cronograma y el mapa de nodos de vuelta a la hoja.
             </p>
           </div>
 
           {hasGoogleToken && userEmail && (
-            <span className="font-mono text-xs text-[#165B3F]">
+            <span className="font-mono text-xs text-[#165B3F] dark:text-[#68C296]">
               Conectado · {userEmail}
             </span>
           )}
@@ -120,7 +120,7 @@ export function SheetsSyncView({
         {syncError && (
           <div
             role="alert"
-            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#9E2A2B]/25 bg-[#FAEEEE] px-4 py-3 text-sm text-[#9E2A2B]"
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#9E2A2B]/25 bg-[#FAEEEE] px-4 py-3 text-sm text-[#9E2A2B] dark:border-[#F07178]/35 dark:bg-[#2F191B] dark:text-[#F6A6AA]"
           >
             <span>{syncError}</span>
             <button
@@ -135,20 +135,20 @@ export function SheetsSyncView({
         )}
 
         {syncNotice && (
-          <p className="mt-4 rounded-md border border-[#165B3F]/25 bg-[#EDF4F0] px-4 py-2.5 text-sm text-[#165B3F]">
+          <p className="mt-4 rounded-md border border-[#165B3F]/25 bg-[#EDF4F0] px-4 py-2.5 text-sm text-[#165B3F] dark:border-[#68C296]/35 dark:bg-[#152B22] dark:text-[#86D7AE]">
             {syncNotice}
           </p>
         )}
 
         {!hasGoogleToken ? (
-          <div className="mt-6 flex flex-col items-start gap-4 rounded-md border border-[#E4E4E0] bg-[#FAFAFA] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col items-start gap-4 rounded-md border border-[#E4E4E0] bg-[#FAFAFA] p-5 dark:border-[#2A2F36] dark:bg-[#1C2026] sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-medium text-[#141413]">
+              <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">
                 {userEmail
                   ? `Sesión activa (${userEmail}) — reactiva el permiso de Google Sheets`
                   : 'Inicia sesión con Google para crear o vincular tu hoja'}
               </p>
-              <p className="mt-0.5 text-xs text-[#62625C]">
+              <p className="mt-0.5 text-xs text-[#62625C] dark:text-[#9B9E96]">
                 {userEmail
                   ? 'Por seguridad, al recargar la página no guardamos el permiso temporal de Google Sheets en el navegador. Un clic lo reactiva sin perder tus cambios.'
                   : 'Solo solicitamos permiso para leer y editar hojas de Google Sheets cuando tú lo confirmas.'}
@@ -188,19 +188,19 @@ export function SheetsSyncView({
           </div>
         ) : connection ? (
           <div className="mt-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E4E4E0] bg-[#FAFAFA] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E4E4E0] bg-[#FAFAFA] p-4 dark:border-[#2A2F36] dark:bg-[#1C2026]">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#141413]">
-                  <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#165B3F]" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
+                  <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#165B3F] dark:text-[#68C296]" />
                   <span className="truncate">{connection.spreadsheetTitle}</span>
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-[#62625C]">
+                <p className="mt-1 font-mono text-[11px] text-[#62625C] dark:text-[#9B9E96]">
                   ID: {connection.spreadsheetId}
                   {connection.lastSyncedAt
                     ? ` · Última sincronización: ${new Date(connection.lastSyncedAt).toLocaleString('es-ES')}`
                     : ''}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#62625C]">
+                <p className="mt-0.5 text-[11px] text-[#62625C] dark:text-[#9B9E96]">
                   Pestañas detectadas: {connection.tabNames.join(' · ')}
                 </p>
               </div>
@@ -210,7 +210,7 @@ export function SheetsSyncView({
                   href={connection.spreadsheetUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium text-[#1D3E78] hover:bg-[#EEF2F8]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium text-[#1D3E78] hover:bg-[#EEF2F8] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#8AB4F8] dark:hover:bg-[#1E2A3D]"
                 >
                   <span>Abrir en Sheets</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -218,7 +218,7 @@ export function SheetsSyncView({
                 <button
                   type="button"
                   onClick={onDisconnectSheet}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium text-[#62625C] hover:border-[#9E2A2B] hover:text-[#9E2A2B]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium text-[#62625C] hover:border-[#9E2A2B] hover:text-[#9E2A2B] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#9B9E96] dark:hover:border-[#F07178] dark:hover:text-[#F07178]"
                 >
                   <Unlink className="h-3.5 w-3.5" />
                   <span>Desvincular</span>
@@ -227,29 +227,29 @@ export function SheetsSyncView({
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-md border border-[#E4E4E0] p-4">
-                <h3 className="text-sm font-semibold text-[#141413]">
+              <div className="rounded-md border border-[#E4E4E0] p-4 dark:border-[#2A2F36] dark:bg-[#1C2026]/50">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
                   Traer cambios desde Sheets → App
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#62625C]">
+                <p className="mt-1 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
                   Lee las pestañas Tareas, Habitos, Lecturas y Programa y te muestra el resumen de diferencias antes de actualizar la app.
                 </p>
                 <button
                   type="button"
                   onClick={onPreviewPull}
                   disabled={syncBusy}
-                  className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[#1D3E78] bg-white px-4 py-2 text-sm font-medium text-[#1D3E78] transition-colors hover:bg-[#EEF2F8] disabled:opacity-60"
+                  className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[#1D3E78] bg-white px-4 py-2 text-sm font-medium text-[#1D3E78] transition-colors hover:bg-[#EEF2F8] disabled:opacity-60 dark:border-[#5E93F0]/70 dark:bg-[#171A1F] dark:text-[#8AB4F8] dark:hover:bg-[#1E2A3D]"
                 >
                   <ArrowDownToLine className="h-4 w-4" />
                   <span>{syncBusy ? 'Leyendo…' : 'Revisar y traer cambios'}</span>
                 </button>
               </div>
 
-              <div className="rounded-md border border-[#E4E4E0] p-4">
-                <h3 className="text-sm font-semibold text-[#141413]">
+              <div className="rounded-md border border-[#E4E4E0] p-4 dark:border-[#2A2F36] dark:bg-[#1C2026]/50">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
                   Enviar cambios desde App → Sheets
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#62625C]">
+                <p className="mt-1 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
                   Compara tu proyecto actual con la hoja vinculada y te pide confirmación explícita antes de sobrescribir las pestañas.
                 </p>
                 <button
@@ -265,13 +265,13 @@ export function SheetsSyncView({
             </div>
 
             {pendingDiff && (
-              <div className="rounded-md border border-[#1D3E78]/40 bg-[#EEF2F8]/60 p-5">
-                <h4 className="text-sm font-semibold text-[#141413]">
+              <div className="rounded-md border border-[#1D3E78]/40 bg-[#EEF2F8]/60 p-5 dark:border-[#5E93F0]/40 dark:bg-[#1A2436]">
+                <h4 className="text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
                   {pendingDiff.direction === 'pull'
                     ? 'Confirmar importación desde Google Sheets hacia la app'
                     : 'Confirmar actualización de Google Sheets desde la app'}
                 </h4>
-                <p className="mt-1 text-xs text-[#464642] tabular-nums">
+                <p className="mt-1 text-xs text-[#464642] dark:text-[#C8C8C0] tabular-nums">
                   Tareas nuevas: {pendingDiff.summary.tasksAdded} · Modificadas:{' '}
                   {pendingDiff.summary.tasksUpdated} · Quitadas: {pendingDiff.summary.tasksRemoved}{' '}
                   · Hábitos con cambios: {pendingDiff.summary.habitsChanged} · Lecturas con cambios:{' '}
@@ -279,7 +279,7 @@ export function SheetsSyncView({
                   {pendingDiff.summary.metaChanged ? ' · Datos del programa actualizados' : ''}
                 </p>
                 {pendingDiff.summary.details.length > 0 && (
-                  <ul className="mt-3 max-h-36 space-y-1 overflow-y-auto border-y border-[#1D3E78]/20 py-2 font-mono text-[11px] text-[#2A2A27]">
+                  <ul className="studio-scroll mt-3 max-h-36 space-y-1 overflow-y-auto border-y border-[#1D3E78]/20 py-2 font-mono text-[11px] text-[#2A2A27] dark:border-[#5E93F0]/25 dark:text-[#D5D5CE]">
                     {pendingDiff.summary.details.map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}
@@ -302,7 +302,7 @@ export function SheetsSyncView({
                     type="button"
                     onClick={pendingDiff.onCancel}
                     disabled={syncBusy}
-                    className="rounded-md border border-[#E4E4E0] bg-white px-4 py-2 text-xs font-medium text-[#141413] hover:bg-[#F5F5F3]"
+                    className="rounded-md border border-[#E4E4E0] bg-white px-4 py-2 text-xs font-medium text-[#141413] hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#F0F0EC] dark:hover:bg-[#262B33]"
                   >
                     Cancelar
                   </button>
@@ -318,15 +318,15 @@ export function SheetsSyncView({
                 e.preventDefault();
                 onCreateSheet(newTitle);
               }}
-              className="flex flex-col rounded-md border border-[#E4E4E0] p-5"
+              className="flex flex-col rounded-md border border-[#E4E4E0] p-5 dark:border-[#2A2F36] dark:bg-[#1C2026]/50"
             >
-              <h3 className="text-sm font-semibold text-[#141413]">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
                 Crear una nueva Google Sheet
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#62625C]">
+              <p className="mt-1 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
                 Genera automáticamente las 4 pestañas con encabezados fijos y carga tus datos actuales.
               </p>
-              <label htmlFor="sheet-new-title" className="mt-4 block text-xs font-medium text-[#62625C]">
+              <label htmlFor="sheet-new-title" className="mt-4 block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Nombre de la hoja
               </label>
               <input
@@ -334,7 +334,7 @@ export function SheetsSyncView({
                 type="text"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="mt-1 rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
               <button
                 type="submit"
@@ -349,15 +349,15 @@ export function SheetsSyncView({
             {/* Link existing Sheet */}
             <form
               onSubmit={handleLinkSubmit}
-              className="flex flex-col rounded-md border border-[#E4E4E0] p-5"
+              className="flex flex-col rounded-md border border-[#E4E4E0] p-5 dark:border-[#2A2F36] dark:bg-[#1C2026]/50"
             >
-              <h3 className="text-sm font-semibold text-[#141413]">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-[#F0F0EC]">
                 Vincular una hoja existente
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#62625C]">
+              <p className="mt-1 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
                 Pega el enlace completo de tu Google Sheet o su ID. Podrás revisar cambios antes de importar.
               </p>
-              <label htmlFor="sheet-link-url" className="mt-4 block text-xs font-medium text-[#62625C]">
+              <label htmlFor="sheet-link-url" className="mt-4 block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 URL o ID de Google Sheets
               </label>
               <input
@@ -366,13 +366,13 @@ export function SheetsSyncView({
                 value={linkInput}
                 onChange={(e) => setLinkInput(e.target.value)}
                 placeholder="https://docs.google.com/spreadsheets/d/..."
-                className="mt-1 rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-xs focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-xs text-[#141413] placeholder:text-[#8E8E87] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:placeholder:text-[#6E737B] dark:focus:border-[#5E93F0]"
               />
-              {linkError && <p className="mt-1.5 text-xs text-[#9E2A2B]">{linkError}</p>}
+              {linkError && <p className="mt-1.5 text-xs text-[#9E2A2B] dark:text-[#F07178]">{linkError}</p>}
               <button
                 type="submit"
                 disabled={syncBusy}
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-md border border-[#1D3E78] bg-white px-4 py-2 text-sm font-medium text-[#1D3E78] hover:bg-[#EEF2F8] disabled:opacity-60"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-md border border-[#1D3E78] bg-white px-4 py-2 text-sm font-medium text-[#1D3E78] hover:bg-[#EEF2F8] disabled:opacity-60 dark:border-[#5E93F0]/70 dark:bg-[#171A1F] dark:text-[#8AB4F8] dark:hover:bg-[#1E2A3D]"
               >
                 <Link2 className="h-4 w-4" />
                 <span>{syncBusy ? 'Verificando…' : 'Vincular hoja'}</span>
@@ -386,18 +386,18 @@ export function SheetsSyncView({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleMetaSave}
-          className="rounded-lg border border-[#E4E4E0] bg-white p-6 lg:col-span-8"
+          className="rounded-lg border border-[#E4E4E0] bg-white p-6 dark:border-[#2A2F36] dark:bg-[#171A1F] lg:col-span-8"
         >
-          <h3 className="font-serif text-lg font-semibold text-[#141413]">
+          <h3 className="font-serif text-lg font-semibold text-[#141413] dark:text-[#F0F0EC]">
             Datos del proyecto y programa educativo
           </h3>
-          <p className="mt-0.5 text-xs text-[#62625C]">
+          <p className="mt-0.5 text-xs text-[#62625C] dark:text-[#9B9E96]">
             Esta información define el rango anual del cronograma y se guarda en la pestaña Programa.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="meta-title" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-title" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Nombre de la exposición / proyecto
               </label>
               <input
@@ -405,12 +405,12 @@ export function SheetsSyncView({
                 type="text"
                 value={metaDraft.title}
                 onChange={(e) => setMetaDraft({ ...metaDraft, title: e.target.value })}
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-inst" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-inst" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Institución o programa educativo
               </label>
               <input
@@ -420,12 +420,12 @@ export function SheetsSyncView({
                 onChange={(e) =>
                   setMetaDraft({ ...metaDraft, educationalInstitution: e.target.value })
                 }
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-curator" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-curator" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Tutoría o curaduría
               </label>
               <input
@@ -433,12 +433,12 @@ export function SheetsSyncView({
                 type="text"
                 value={metaDraft.curatorOrTutor}
                 onChange={(e) => setMetaDraft({ ...metaDraft, curatorOrTutor: e.target.value })}
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-start" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-start" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Inicio del ciclo anual
               </label>
               <input
@@ -448,12 +448,12 @@ export function SheetsSyncView({
                 onChange={(e) =>
                   setMetaDraft({ ...metaDraft, academicCycleStart: e.target.value })
                 }
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-xs focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-expo" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-expo" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Fecha de inauguración / exposición
               </label>
               <input
@@ -461,12 +461,12 @@ export function SheetsSyncView({
                 type="date"
                 value={metaDraft.exhibitionDate}
                 onChange={(e) => setMetaDraft({ ...metaDraft, exhibitionDate: e.target.value })}
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-xs focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-end" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-end" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Cierre del ciclo anual
               </label>
               <input
@@ -476,12 +476,12 @@ export function SheetsSyncView({
                 onChange={(e) =>
                   setMetaDraft({ ...metaDraft, academicCycleEnd: e.target.value })
                 }
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-xs focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
 
             <div>
-              <label htmlFor="meta-anchor" className="block text-xs font-medium text-[#62625C]">
+              <label htmlFor="meta-anchor" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                 Fecha ancla (síndrome del estudiante)
               </label>
               <input
@@ -491,7 +491,7 @@ export function SheetsSyncView({
                 onChange={(e) =>
                   setMetaDraft({ ...metaDraft, studentSyndromeAnchorDate: e.target.value })
                 }
-                className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-xs focus:border-[#1D3E78] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               />
             </div>
           </div>
@@ -505,11 +505,11 @@ export function SheetsSyncView({
         </form>
 
         {/* Local CSV Backup / Export */}
-        <aside className="rounded-lg border border-[#E4E4E0] bg-white p-6 lg:col-span-4">
-          <h3 className="font-serif text-lg font-semibold text-[#141413]">
+        <aside className="rounded-lg border border-[#E4E4E0] bg-white p-6 dark:border-[#2A2F36] dark:bg-[#171A1F] lg:col-span-4">
+          <h3 className="font-serif text-lg font-semibold text-[#141413] dark:text-[#F0F0EC]">
             Respaldo CSV
           </h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#62625C]">
+          <p className="mt-1 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
             Descarga copias planas de cada pestaña compatibles con Google Sheets o Excel.
           </p>
           <div className="mt-4 flex flex-col gap-2">
@@ -535,10 +535,10 @@ export function SheetsSyncView({
                 key={item.label}
                 type="button"
                 onClick={() => downloadCsv(item.label, item.rows)}
-                className="flex items-center justify-between rounded-md border border-[#E4E4E0] px-3.5 py-2 text-xs font-medium text-[#141413] transition-colors hover:bg-[#F5F5F3]"
+                className="flex items-center justify-between rounded-md border border-[#E4E4E0] px-3.5 py-2 text-xs font-medium text-[#141413] transition-colors hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#F0F0EC] dark:hover:bg-[#262B33]"
               >
                 <span className="font-mono">{item.label}</span>
-                <Download className="h-3.5 w-3.5 text-[#62625C]" />
+                <Download className="h-3.5 w-3.5 text-[#62625C] dark:text-[#9B9E96]" />
               </button>
             ))}
           </div>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: "Fraunces", Georgia, serif;
@@ -21,10 +22,18 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0f1114;
+    color: #f0f0ec;
+    color-scheme: dark;
   }
 
   h1, h2, .font-editorial {
@@ -68,14 +77,28 @@
   justify-content: center;
 }
 
+html.dark .gsi-material-button {
+  background-color: #1d2026;
+  border-color: #464c56;
+  color: #f0f0ec;
+}
+
 .gsi-material-button:hover:not(:disabled) {
   box-shadow: 0 1px 2px 0 rgba(20, 20, 19, 0.12), 0 1px 3px 1px rgba(20, 20, 19, 0.08);
   background-color: #f8f9fa;
 }
 
+html.dark .gsi-material-button:hover:not(:disabled) {
+  background-color: #272b33;
+}
+
 .gsi-material-button:focus-visible {
   outline: 2px solid #1d3e78;
   outline-offset: 2px;
+}
+
+html.dark .gsi-material-button:focus-visible {
+  outline-color: #7ca2e8;
 }
 
 .gsi-material-button:disabled {
@@ -106,10 +129,20 @@
 .pattern-buffer {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(156, 91, 8, 0.14),
-    rgba(156, 91, 8, 0.14) 5px,
+    rgba(156, 91, 8, 0.16),
+    rgba(156, 91, 8, 0.16) 5px,
     rgba(156, 91, 8, 0.04) 5px,
     rgba(156, 91, 8, 0.04) 10px
+  );
+}
+
+html.dark .pattern-buffer {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(227, 169, 77, 0.28),
+    rgba(227, 169, 77, 0.28) 5px,
+    rgba(227, 169, 77, 0.07) 5px,
+    rgba(227, 169, 77, 0.07) 10px
   );
 }
 
@@ -127,4 +160,10 @@
 }
 .studio-scroll::-webkit-scrollbar-thumb:hover {
   background: #b5b5ac;
+}
+html.dark .studio-scroll::-webkit-scrollbar-thumb {
+  background: #363a42;
+}
+html.dark .studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4d535e;
 }

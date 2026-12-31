@@ -8,7 +8,9 @@ import {
   FileSpreadsheet,
   LogOut,
   Menu,
+  Moon,
   Plus,
+  Sun,
   Undo2,
   X,
   Zap,
@@ -52,6 +54,7 @@ import { SignedOutLanding } from './components/SignedOutLanding';
 import { EmptyWorkspaceState } from './components/EmptyWorkspaceState';
 import { GanttView } from './components/GanttView';
 import { NodesView } from './components/NodesView';
+import { TaskListView } from './components/TaskListView';
 import { ActionListsView } from './components/ActionListsView';
 import { PracticeView } from './components/PracticeView';
 import { SheetsSyncView } from './components/SheetsSyncView';
@@ -61,10 +64,13 @@ import { ConfirmDialog } from './components/ConfirmDialog';
 const STORAGE_KEY_PROJECT = 'cuaderno_exposicion_project_v1';
 const STORAGE_KEY_SHEET = 'cuaderno_exposicion_sheet_v1';
 const STORAGE_KEY_LOCAL_MODE = 'cuaderno_exposicion_local_mode_v1';
+const STORAGE_KEY_THEME = 'cuaderno_exposicion_theme_v1';
+const STORAGE_KEY_NODE_POS = 'cuaderno_exposicion_node_pos_v1';
 
 const NAV_ITEMS: Array<{ id: ActiveView; label: string }> = [
   { id: 'timeline', label: 'Cronograma' },
   { id: 'nodes', label: 'Nodos' },
+  { id: 'list', label: 'Lista' },
   { id: 'action', label: 'Acción' },
   { id: 'practice', label: 'Práctica' },
   { id: 'sheets', label: 'Sheets' },
@@ -129,6 +135,27 @@ export default function App() {
   const [project, setProject] = useState<ProjectData>(() => loadSavedProject());
   const [history, setHistory] = useState<ProjectData[]>([]);
   const [connection, setConnection] = useState<SheetConnection | null>(() => loadSavedConnection());
+
+  // Theme state (persisted dual-theme light/dark)
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY_THEME) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  // Persisted freeform node positions for the mouse-interactive Nodes view
+  const [nodePositions, setNodePositions] = useState<Record<string, { x: number; y: number }>>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_NODE_POS);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw) as Record<string, { x: number; y: number }>;
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
 
   // Navigation & workspace filters
   const [activeView, setActiveView] = useState<ActiveView>('timeline');
@@ -210,6 +237,25 @@ export default function App() {
       // Ignore quota errors
     }
   }, [localMode]);
+
+  // Apply and persist dark mode class on <html>
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    try {
+      localStorage.setItem(STORAGE_KEY_THEME, darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore quota errors
+    }
+  }, [darkMode]);
+
+  // Persist dragged node canvas positions
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_NODE_POS, JSON.stringify(nodePositions));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [nodePositions]);
 
   // Initialize Firebase auth listener
   useEffect(() => {
@@ -427,6 +473,33 @@ export default function App() {
     }));
     showToast('Dependencia conectada.');
   };
+
+  const handleRemoveDependency = (sourceId: string, targetId: string) => {
+    commitProject((prev) => ({
+      ...prev,
+      tasks: prev.tasks.map((t) => {
+        if (t.id !== targetId) return t;
+        return {
+          ...t,
+          dependsOn: t.dependsOn.filter((id) => id !== sourceId),
+          updatedAt: new Date().toISOString(),
+        };
+      }),
+    }));
+    showToast('Conexión eliminada.');
+  };
+
+  const handleMoveNode = useCallback((taskId: string, x: number, y: number) => {
+    setNodePositions((prev) => ({
+      ...prev,
+      [taskId]: { x, y },
+    }));
+  }, []);
+
+  const handleResetNodePositions = useCallback(() => {
+    setNodePositions({});
+    showToast('Nodos reordenados automáticamente.');
+  }, [showToast]);
 
   // Habits & Readings handlers
   const handleToggleHabitDate = (habitId: string, dateISO: string) => {
@@ -723,10 +796,10 @@ export default function App() {
 
   if (isCheckingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F5F3]">
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F5F3] dark:bg-[#0F1114]">
         <div className="text-center">
-          <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-[#1D3E78] border-t-transparent" />
-          <p className="mt-3 text-xs text-[#62625C]">Verificando sesión…</p>
+          <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-[#1D3E78] border-t-transparent dark:border-[#5E93F0] dark:border-t-transparent" />
+          <p className="mt-3 text-xs text-[#62625C] dark:text-[#9B9E96]">Verificando sesión…</p>
         </div>
       </div>
     );
@@ -749,14 +822,14 @@ export default function App() {
   const isEmptyProject = project.tasks.length === 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F5F3] text-[#141413]">
-      {/* Top Bar Contract: 1-line brand wordmark — 5 nav links — 1 primary action */}
-      <header className="sticky top-0 z-30 border-b border-[#E4E4E0] bg-white">
+    <div className="flex min-h-screen flex-col bg-[#F5F5F3] text-[#141413] dark:bg-[#0F1114] dark:text-[#F0F0EC]">
+      {/* Top Bar Contract: 1-line brand wordmark — 6 nav links — 1 primary action */}
+      <header className="sticky top-0 z-30 border-b border-[#E4E4E0] bg-white dark:border-[#2A2F36] dark:bg-[#171A1F]">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-8 px-5 lg:px-8">
           <button
             type="button"
             onClick={() => setActiveView('timeline')}
-            className="font-serif text-lg font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D3E78]"
+            className="font-serif text-lg font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D3E78] dark:text-[#F0F0EC]"
           >
             Cuaderno de Exposición
           </button>
@@ -775,8 +848,8 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`whitespace-nowrap shrink-0 border-b-2 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#1D3E78] ${
                     active
-                      ? 'border-[#1D3E78] text-[#141413]'
-                      : 'border-transparent text-[#62625C] hover:text-[#141413]'
+                      ? 'border-[#1D3E78] text-[#141413] dark:border-[#5E93F0] dark:text-[#F0F0EC]'
+                      : 'border-transparent text-[#62625C] hover:text-[#141413] dark:text-[#9B9E96] dark:hover:text-[#F0F0EC]'
                   }`}
                 >
                   {item.label}
@@ -800,7 +873,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
-              className="rounded-md p-2 text-[#141413] hover:bg-[#F5F5F3] md:hidden"
+              className="rounded-md p-2 text-[#141413] hover:bg-[#F5F5F3] dark:text-[#F0F0EC] dark:hover:bg-[#1E232B] md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -810,7 +883,7 @@ export default function App() {
         {/* Mobile navigation drawer */}
         {mobileMenuOpen && (
           <nav
-            className="border-t border-[#E4E4E0] bg-white px-5 py-3 md:hidden"
+            className="border-t border-[#E4E4E0] bg-white px-5 py-3 dark:border-[#2A2F36] dark:bg-[#171A1F] md:hidden"
             aria-label="Navegación móvil"
           >
             <div className="flex flex-col gap-1">
@@ -824,8 +897,8 @@ export default function App() {
                   }}
                   className={`rounded-md px-3 py-2 text-left text-sm font-medium ${
                     activeView === item.id
-                      ? 'bg-[#EEF2F8] text-[#1D3E78]'
-                      : 'text-[#464642] hover:bg-[#F5F5F3]'
+                      ? 'bg-[#EEF2F8] text-[#1D3E78] dark:bg-[#1E2A3D] dark:text-[#8AB4F8]'
+                      : 'text-[#464642] hover:bg-[#F5F5F3] dark:text-[#C8C8C0] dark:hover:bg-[#1E232B]'
                   }`}
                 >
                   {item.label}
@@ -849,9 +922,9 @@ export default function App() {
 
       <main className="mx-auto flex w-full max-w-[1380px] flex-1 flex-col gap-6 px-5 py-6 lg:px-8">
         {/* Project Header & Curatorial Metrics (clean unboxed metadata) */}
-        <section className="flex flex-col justify-between gap-4 border-b border-[#E4E4E0] pb-5 lg:flex-row lg:items-end">
+        <section className="flex flex-col justify-between gap-4 border-b border-[#E4E4E0] pb-5 dark:border-[#2A2F36] lg:flex-row lg:items-end">
           <div>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#62625C]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#62625C] dark:text-[#9B9E96]">
               <span>
                 {project.meta.educationalInstitution || 'Programa educativo sin especificar'}
               </span>
@@ -861,27 +934,27 @@ export default function App() {
                 {daysUntilExpo >= 0 ? `en ${daysUntilExpo} días` : `hace ${Math.abs(daysUntilExpo)} días`})
               </span>
             </div>
-            <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+            <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#141413] dark:text-[#F0F0EC] sm:text-3xl">
               {project.meta.title}
             </h1>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#464642] tabular-nums">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#464642] dark:text-[#C8C8C0] tabular-nums">
               <span>
-                <strong className="font-semibold text-[#165B3F]">{readiness.ready.length}</strong>{' '}
+                <strong className="font-semibold text-[#165B3F] dark:text-[#68C296]">{readiness.ready.length}</strong>{' '}
                 listas hoy
               </span>
-              <span aria-hidden="true" className="text-[#CFCFC8]">·</span>
+              <span aria-hidden="true" className="text-[#CFCFC8] dark:text-[#3A414A]">·</span>
               <span>
-                <strong className="font-semibold text-[#141413]">{readiness.inProgress.length}</strong>{' '}
+                <strong className="font-semibold text-[#141413] dark:text-[#F0F0EC]">{readiness.inProgress.length}</strong>{' '}
                 en curso
               </span>
-              <span aria-hidden="true" className="text-[#CFCFC8]">·</span>
+              <span aria-hidden="true" className="text-[#CFCFC8] dark:text-[#3A414A]">·</span>
               <span>
-                <strong className="font-semibold text-[#62625C]">{readiness.waiting.length}</strong>{' '}
+                <strong className="font-semibold text-[#62625C] dark:text-[#9B9E96]">{readiness.waiting.length}</strong>{' '}
                 en espera
               </span>
-              <span aria-hidden="true" className="text-[#CFCFC8]">·</span>
+              <span aria-hidden="true" className="text-[#CFCFC8] dark:text-[#3A414A]">·</span>
               <span>
-                <strong className="font-semibold text-[#141413]">{readiness.completed.length}</strong>/
+                <strong className="font-semibold text-[#141413] dark:text-[#F0F0EC]">{readiness.completed.length}</strong>/
                 {project.tasks.length} completadas
               </span>
             </div>
@@ -890,10 +963,21 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <button
               type="button"
-              onClick={() => setActiveView('sheets')}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap text-[#464642] transition-colors hover:text-[#1D3E78]"
+              onClick={() => setDarkMode((v) => !v)}
+              aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+              aria-pressed={darkMode}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1 text-[#464642] transition-colors hover:bg-[#F5F5F3] hover:text-[#141413] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#C8C8C0] dark:hover:bg-[#1E232B] dark:hover:text-[#F0F0EC]"
             >
-              <FileSpreadsheet className="h-3.5 w-3.5 text-[#165B3F]" />
+              {darkMode ? <Sun className="h-3.5 w-3.5 text-[#E6A94F]" /> : <Moon className="h-3.5 w-3.5" />}
+              <span>{darkMode ? 'Modo claro' : 'Modo oscuro'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveView('sheets')}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap text-[#464642] transition-colors hover:text-[#1D3E78] dark:text-[#C8C8C0] dark:hover:text-[#8AB4F8]"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5 text-[#165B3F] dark:text-[#68C296]" />
               <span>
                 {connection
                   ? `Sheets: ${connection.spreadsheetTitle}`
@@ -909,7 +993,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-[#62625C] hover:text-[#9E2A2B]"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#62625C] hover:text-[#9E2A2B] dark:text-[#9B9E96] dark:hover:text-[#F07178]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Salir</span>
@@ -918,7 +1002,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleSignIn(false)}
-                className="whitespace-nowrap font-medium text-[#1D3E78] hover:underline"
+                className="whitespace-nowrap font-medium text-[#1D3E78] hover:underline dark:text-[#8AB4F8]"
               >
                 Conectar Google
               </button>
@@ -927,8 +1011,11 @@ export default function App() {
         </section>
 
         {/* Workspace Controls Toolbar: Student Syndrome switch, Zoom levels, Quick Filter, Undo */}
-        {(activeView === 'timeline' || activeView === 'nodes' || activeView === 'action') && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-white px-4 py-3">
+        {(activeView === 'timeline' ||
+          activeView === 'nodes' ||
+          activeView === 'list' ||
+          activeView === 'action') && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-white px-4 py-3 dark:border-[#2A2F36] dark:bg-[#171A1F]">
             <div className="flex flex-wrap items-center gap-3">
               {/* Student Syndrome Switch */}
               <div className="flex flex-wrap items-center gap-2">
@@ -939,13 +1026,15 @@ export default function App() {
                   onClick={toggleStudentSyndrome}
                   className={`inline-flex items-center gap-2 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#1D3E78] ${
                     project.meta.studentSyndromeActive
-                      ? 'border-[#9C5B08] bg-[#FBF4E8] text-[#9C5B08]'
-                      : 'border-[#E4E4E0] bg-white text-[#141413] hover:bg-[#F5F5F3]'
+                      ? 'border-[#9C5B08] bg-[#FBF4E8] text-[#9C5B08] dark:border-[#E6A94F]/70 dark:bg-[#332714] dark:text-[#F0C173]'
+                      : 'border-[#E4E4E0] bg-white text-[#141413] hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#F0F0EC] dark:hover:bg-[#262B33]'
                   }`}
                 >
                   <span
                     className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
-                      project.meta.studentSyndromeActive ? 'bg-[#9C5B08]' : 'bg-[#CFCFC8]'
+                      project.meta.studentSyndromeActive
+                        ? 'bg-[#9C5B08] dark:bg-[#D18E2F]'
+                        : 'bg-[#CFCFC8] dark:bg-[#3A414A]'
                     }`}
                     aria-hidden="true"
                   >
@@ -963,7 +1052,7 @@ export default function App() {
                     aria-label="Factor de compresión de fechas"
                     value={project.meta.studentSyndromeFactor}
                     onChange={(e) => setStudentSyndromeFactor(Number(e.target.value))}
-                    className="rounded-md border border-[#9C5B08]/40 bg-[#FBF4E8] px-2.5 py-1.5 font-mono text-[11px] text-[#9C5B08] focus:outline-none"
+                    className="rounded-md border border-[#9C5B08]/40 bg-[#FBF4E8] px-2.5 py-1.5 font-mono text-[11px] text-[#9C5B08] focus:outline-none dark:border-[#E6A94F]/50 dark:bg-[#332714] dark:text-[#F0C173]"
                   >
                     <option value={0.5}>50% (a la mitad)</option>
                     <option value={0.65}>65% (margen medio)</option>
@@ -979,8 +1068,8 @@ export default function App() {
                 onClick={() => setQuickOnly((v) => !v)}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#165B3F] ${
                   quickOnly
-                    ? 'border-[#165B3F] bg-[#EDF4F0] text-[#165B3F]'
-                    : 'border-[#E4E4E0] bg-white text-[#464642] hover:bg-[#F5F5F3]'
+                    ? 'border-[#165B3F] bg-[#EDF4F0] text-[#165B3F] dark:border-[#68C296]/70 dark:bg-[#152B22] dark:text-[#86D7AE]'
+                    : 'border-[#E4E4E0] bg-white text-[#464642] hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#C8C8C0] dark:hover:bg-[#262B33]'
                 }`}
               >
                 <Zap className="h-3.5 w-3.5" />
@@ -992,7 +1081,7 @@ export default function App() {
                 aria-label="Filtrar por eje del proyecto"
                 value={trackFilter}
                 onChange={(e) => setTrackFilter(e.target.value as ProjectTrack | 'all')}
-                className="rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1.5 text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none"
+                className="rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1.5 text-xs text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
               >
                 {TRACK_OPTIONS.map((tr) => (
                   <option key={tr} value={tr}>
@@ -1005,7 +1094,7 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2">
               {activeView === 'timeline' && (
                 <div
-                  className="inline-flex rounded-md border border-[#E4E4E0] bg-[#F5F5F3] p-0.5"
+                  className="inline-flex rounded-md border border-[#E4E4E0] bg-[#F5F5F3] p-0.5 dark:border-[#2A2F36] dark:bg-[#0F1114]"
                   role="group"
                   aria-label="Nivel de zoom del cronograma"
                 >
@@ -1024,8 +1113,8 @@ export default function App() {
                       aria-pressed={zoom === id}
                       className={`whitespace-nowrap rounded px-2.5 py-1 text-xs font-medium transition-colors ${
                         zoom === id
-                          ? 'bg-white text-[#141413] shadow-xs'
-                          : 'text-[#62625C] hover:text-[#141413]'
+                          ? 'bg-white text-[#141413] shadow-xs dark:bg-[#1C2026] dark:text-[#F0F0EC]'
+                          : 'text-[#62625C] hover:text-[#141413] dark:text-[#9B9E96] dark:hover:text-[#F0F0EC]'
                       }`}
                     >
                       {label}
@@ -1038,7 +1127,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleUndo}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#464642] hover:bg-[#F5F5F3]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#464642] hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#C8C8C0] dark:hover:bg-[#262B33]"
                   title="Deshacer último cambio (Ctrl+Z)"
                 >
                   <Undo2 className="h-3.5 w-3.5" />
@@ -1108,11 +1197,32 @@ export default function App() {
             effectiveDatesMap={effectiveDatesMap}
             quickOnly={quickOnly}
             trackFilter={trackFilter}
+            darkMode={darkMode}
+            nodePositions={nodePositions}
+            onMoveNode={handleMoveNode}
+            onResetPositions={handleResetNodePositions}
             onSelectTask={(t) => {
               setIsNewTask(false);
               setEditingTask(t);
             }}
+            onDeleteTask={handleDeleteTask}
             onAddDependency={handleAddDependency}
+            onRemoveDependency={handleRemoveDependency}
+            onCreateTask={openNewTask}
+          />
+        ) : activeView === 'list' ? (
+          <TaskListView
+            tasks={project.tasks}
+            effectiveDatesMap={effectiveDatesMap}
+            quickOnly={quickOnly}
+            trackFilter={trackFilter}
+            studentSyndromeActive={project.meta.studentSyndromeActive}
+            onSelectTask={(t) => {
+              setIsNewTask(false);
+              setEditingTask(t);
+            }}
+            onUpdateStatus={handleUpdateStatus}
+            onDeleteTask={handleDeleteTask}
             onCreateTask={openNewTask}
           />
         ) : (
@@ -1132,13 +1242,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-8 border-t border-[#E4E4E0] bg-white">
-        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-[#62625C] lg:px-8">
+      <footer className="mt-8 border-t border-[#E4E4E0] bg-white dark:border-[#2A2F36] dark:bg-[#171A1F]">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-[#62625C] dark:text-[#9B9E96] lg:px-8">
           <span>Cuaderno de Exposición · Planificación artística y educativa</span>
           <button
             type="button"
             onClick={handleLoadStarterTemplate}
-            className="text-[#1D3E78] hover:underline"
+            className="text-[#1D3E78] hover:underline dark:text-[#8AB4F8]"
           >
             Cargar plantilla curatorial de ejemplo
           </button>
@@ -1176,7 +1286,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-5 bottom-5 z-50 rounded-md border border-[#141413]/15 bg-[#141413] px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+          className="fixed right-5 bottom-5 z-50 rounded-md border border-[#141413]/15 bg-[#141413] px-4 py-2.5 text-xs font-medium text-white shadow-lg dark:border-[#2A2F36] dark:bg-[#F0F0EC] dark:text-[#0F1114]"
         >
           {toast}
         </div>

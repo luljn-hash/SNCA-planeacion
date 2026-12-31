@@ -204,12 +204,12 @@ export function GanttView({
       });
     }
     return (
-      <div className="relative h-5 border-t border-[#E4E4E0]">
+      <div className="relative h-5 border-t border-[#E4E4E0] dark:border-[#2A2F36]">
         {ticks.map((t) => (
           <span
             key={t.key}
             style={{ left: t.left }}
-            className="absolute top-0.5 pl-1 font-mono text-[10px] text-[#62625C] tabular-nums"
+            className="absolute top-0.5 pl-1 font-mono text-[10px] text-[#62625C] dark:text-[#9B9E96] tabular-nums"
           >
             {t.label}
           </span>
@@ -219,16 +219,16 @@ export function GanttView({
   };
 
   return (
-    <section className="rounded-lg border border-[#E4E4E0] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E0] px-5 py-3.5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#62625C]">
-          <span className="font-medium text-[#141413]">{zoomDescription}</span>
+    <section className="rounded-lg border border-[#E4E4E0] bg-white dark:border-[#2A2F36] dark:bg-[#171A1F]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E0] px-5 py-3.5 dark:border-[#2A2F36]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#62625C] dark:text-[#9B9E96]">
+          <span className="font-medium text-[#141413] dark:text-[#F0F0EC]">{zoomDescription}</span>
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">{visibleTasks.length} elementos visibles</span>
           {meta.studentSyndromeActive && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="font-medium text-[#9C5B08] tabular-nums">
+              <span className="font-medium text-[#9C5B08] dark:text-[#E6A94F] tabular-nums">
                 Margen recuperado: {totalBufferDays} días acumulados
               </span>
             </>
@@ -239,14 +239,14 @@ export function GanttView({
           <button
             type="button"
             onClick={scrollToToday}
-            className="whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1 text-xs font-medium text-[#141413] transition-colors hover:bg-[#F5F5F3]"
+            className="whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1 text-xs font-medium text-[#141413] transition-colors hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#F0F0EC] dark:hover:bg-[#262B33]"
           >
             Ir a hoy
           </button>
           <button
             type="button"
             onClick={scrollToExpo}
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1 text-xs font-medium text-[#1D3E78] transition-colors hover:bg-[#EEF2F8]"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#E4E4E0] bg-white px-2.5 py-1 text-xs font-medium text-[#1D3E78] transition-colors hover:bg-[#EEF2F8] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#8AB4F8] dark:hover:bg-[#1E2A3D]"
           >
             <Flag className="h-3 w-3" />
             <span>Inauguración ({formatDateShort(meta.exhibitionDate)})</span>
@@ -256,12 +256,12 @@ export function GanttView({
 
       {visibleTasks.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-          <p className="text-sm font-medium text-[#141413]">
+          <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">
             {quickOnly
               ? 'No hay tareas de resolución rápida en este nivel de zoom.'
               : 'No hay actividades que coincidan con los filtros actuales.'}
           </p>
-          <p className="mt-1 text-xs text-[#62625C]">
+          <p className="mt-1 text-xs text-[#62625C] dark:text-[#9B9E96]">
             Cambia a vista Mes/Semana, desactiva filtros o crea una nueva tarea.
           </p>
           <button
@@ -276,9 +276,9 @@ export function GanttView({
       ) : (
         <div className="flex overflow-hidden">
           {/* Left fixed task label column */}
-          <div className="w-60 shrink-0 border-r border-[#E4E4E0] bg-white sm:w-72">
+          <div className="w-60 shrink-0 border-r border-[#E4E4E0] bg-white dark:border-[#2A2F36] dark:bg-[#171A1F] sm:w-72">
             <div
-              className={`box-border flex items-end border-b border-[#E4E4E0] px-4 pb-2 text-[11px] font-medium text-[#62625C] ${
+              className={`box-border flex items-end border-b border-[#E4E4E0] px-4 pb-2 text-[11px] font-medium text-[#62625C] dark:border-[#2A2F36] dark:text-[#9B9E96] ${
                 zoom === 'week' ? 'h-[69px]' : 'h-[49px]'
               }`}
             >
@@ -293,7 +293,7 @@ export function GanttView({
                     key={task.id}
                     type="button"
                     onClick={() => onSelectTask(task)}
-                    className="flex h-12 w-full items-center gap-2 border-b border-[#E4E4E0]/70 px-4 text-left transition-colors hover:bg-[#F5F5F3]/80 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1D3E78]"
+                    className="flex h-12 w-full items-center gap-2 border-b border-[#E4E4E0]/70 px-4 text-left transition-colors hover:bg-[#F5F5F3]/80 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1D3E78] dark:border-[#2A2F36]/80 dark:hover:bg-[#1E232B]"
                     style={{ paddingLeft: 16 + indent }}
                   >
                     <span
@@ -305,26 +305,26 @@ export function GanttView({
                       <span
                         className={`block truncate text-xs ${
                           task.level === 'fase' || task.level === 'exposicion'
-                            ? 'font-semibold text-[#141413]'
-                            : 'font-medium text-[#2A2A27]'
+                            ? 'font-semibold text-[#141413] dark:text-[#F0F0EC]'
+                            : 'font-medium text-[#2A2A27] dark:text-[#D5D5CE]'
                         } ${task.status === 'completada' ? 'line-through opacity-60' : ''}`}
                       >
                         {task.title}
                       </span>
-                      <span className="block truncate font-mono text-[10px] text-[#62625C] tabular-nums">
+                      <span className="block truncate font-mono text-[10px] text-[#62625C] dark:text-[#9B9E96] tabular-nums">
                         {formatDateShort(eff?.effectiveStart || task.startDate)}–
                         {formatDateShort(eff?.effectiveEnd || task.endDate)} · {task.effortHours}h
                       </span>
                     </span>
                     {eff?.hasDependencyConflict && (
                       <AlertTriangle
-                        className="h-3.5 w-3.5 shrink-0 text-[#9E2A2B]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#9E2A2B] dark:text-[#F07178]"
                         aria-label="Conflicto de fechas con requisito"
                       />
                     )}
                     {task.status === 'completada' && (
                       <CheckCircle2
-                        className="h-3.5 w-3.5 shrink-0 text-[#165B3F]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#165B3F] dark:text-[#68C296]"
                         aria-label="Completada"
                       />
                     )}
@@ -338,13 +338,13 @@ export function GanttView({
           <div ref={scrollRef} className="studio-scroll flex-1 overflow-x-auto">
             <div style={{ width: timelineConfig.trackWidth }} className="relative">
               {/* Time header */}
-              <div className="border-b border-[#E4E4E0] bg-[#FAFAFA]">
-                <div className="relative h-6 border-b border-[#E4E4E0]/70">
+              <div className="border-b border-[#E4E4E0] bg-[#FAFAFA] dark:border-[#2A2F36] dark:bg-[#1C2026]">
+                <div className="relative h-6 border-b border-[#E4E4E0]/70 dark:border-[#2A2F36]/80">
                   {timelineConfig.quarters.map((q) => (
                     <div
                       key={q.key}
                       style={{ left: q.left, width: q.width }}
-                      className="absolute top-0 flex h-full items-center border-r border-[#E4E4E0] px-2 font-mono text-[10px] font-medium text-[#62625C] tabular-nums"
+                      className="absolute top-0 flex h-full items-center border-r border-[#E4E4E0] px-2 font-mono text-[10px] font-medium text-[#62625C] dark:border-[#2A2F36] dark:text-[#9B9E96] tabular-nums"
                     >
                       {q.label}
                     </div>
@@ -355,7 +355,7 @@ export function GanttView({
                     <div
                       key={m.key}
                       style={{ left: m.left, width: m.width }}
-                      className="absolute top-0 flex h-full items-center border-r border-[#E4E4E0]/70 px-1.5 font-mono text-[10px] text-[#464642] tabular-nums"
+                      className="absolute top-0 flex h-full items-center border-r border-[#E4E4E0]/70 px-1.5 font-mono text-[10px] text-[#464642] dark:border-[#2A2F36]/80 dark:text-[#C8C8C0] tabular-nums"
                     >
                       {m.label}
                     </div>
@@ -371,7 +371,7 @@ export function GanttView({
                   <div
                     key={`grid-${m.key}`}
                     style={{ left: m.left }}
-                    className="pointer-events-none absolute top-0 bottom-0 w-px bg-[#E4E4E0]/55"
+                    className="pointer-events-none absolute top-0 bottom-0 w-px bg-[#E4E4E0]/55 dark:bg-[#2A2F36]/75"
                   />
                 ))}
 
@@ -379,10 +379,10 @@ export function GanttView({
                 {todayX >= 0 && todayX <= timelineConfig.trackWidth && (
                   <div
                     style={{ left: todayX }}
-                    className="pointer-events-none absolute top-0 bottom-0 z-10 w-px bg-[#1D3E78]"
+                    className="pointer-events-none absolute top-0 bottom-0 z-10 w-px bg-[#1D3E78] dark:bg-[#5E93F0]"
                     title={`Hoy: ${today}`}
                   >
-                    <span className="absolute -top-0.5 -translate-x-1/2 rounded-b bg-[#1D3E78] px-1 py-0.5 font-mono text-[9px] text-white">
+                    <span className="absolute -top-0.5 -translate-x-1/2 rounded-b bg-[#1D3E78] px-1 py-0.5 font-mono text-[9px] text-white dark:bg-[#3A6EC4]">
                       HOY
                     </span>
                   </div>
@@ -428,7 +428,7 @@ export function GanttView({
                   return (
                     <div
                       key={task.id}
-                      className="relative h-12 border-b border-[#E4E4E0]/70"
+                      className="relative h-12 border-b border-[#E4E4E0]/70 dark:border-[#2A2F36]/80"
                     >
                       {/* Student Syndrome safety buffer bar */}
                       {meta.studentSyndromeActive && eff.isCompressed && bufferWidth > 2 && (
@@ -437,7 +437,7 @@ export function GanttView({
                             left: bufferLeft + dragOffsetPx,
                             width: bufferWidth,
                           }}
-                          className="pattern-buffer pointer-events-none absolute top-3 h-6 rounded-r border border-l-0 border-dashed border-[#9C5B08]/60"
+                          className="pattern-buffer pointer-events-none absolute top-3 h-6 rounded-r border border-l-0 border-dashed border-[#9C5B08]/60 dark:border-[#E6A94F]/60"
                           title={`Colchón de seguridad: ${eff.bufferDays} días hasta la fecha original (${formatDateShort(eff.originalEnd)})`}
                         />
                       )}
@@ -460,7 +460,9 @@ export function GanttView({
                         className={`group absolute top-3 flex h-6 cursor-grab items-center overflow-hidden px-2 text-left text-[11px] font-medium text-white shadow-xs transition-shadow active:cursor-grabbing ${
                           eff.isCompressed && bufferWidth > 2 ? 'rounded-l' : 'rounded'
                         } ${
-                          eff.hasDependencyConflict ? 'ring-2 ring-[#9E2A2B] ring-offset-1' : ''
+                          eff.hasDependencyConflict
+                            ? 'ring-2 ring-[#9E2A2B] ring-offset-1 dark:ring-[#F07178] dark:ring-offset-[#171A1F]'
+                            : ''
                         } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D3E78]`}
                         title={`${task.title} · Arrastra para mover fechas o haz clic para editar`}
                       >
@@ -484,9 +486,9 @@ export function GanttView({
                               dragOffsetPx +
                               6,
                           }}
-                          className="pointer-events-none absolute top-4 inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] text-[#62625C] tabular-nums"
+                          className="pointer-events-none absolute top-4 inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] text-[#62625C] dark:text-[#9B9E96] tabular-nums"
                         >
-                          {eff.isOverdue && <Clock className="h-3 w-3 text-[#9E2A2B]" />}
+                          {eff.isOverdue && <Clock className="h-3 w-3 text-[#9E2A2B] dark:text-[#F07178]" />}
                           {formatDateShort(eff.effectiveEnd)}
                         </span>
                       )}
@@ -500,7 +502,7 @@ export function GanttView({
       )}
 
       {/* Clean legend */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4E0] bg-[#FAFAFA] px-5 py-3 text-xs text-[#62625C]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4E0] bg-[#FAFAFA] px-5 py-3 text-xs text-[#62625C] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#9B9E96]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {(Object.keys(TRACK_COLORS) as ProjectTrack[]).map((track) => (
             <span key={track} className="inline-flex items-center gap-1.5">
@@ -513,9 +515,9 @@ export function GanttView({
             </span>
           ))}
           {meta.studentSyndromeActive && (
-            <span className="inline-flex items-center gap-1.5 text-[#9C5B08]">
+            <span className="inline-flex items-center gap-1.5 text-[#9C5B08] dark:text-[#E6A94F]">
               <span
-                className="pattern-buffer inline-block h-2.5 w-5 rounded-[2px] border border-dashed border-[#9C5B08]/70"
+                className="pattern-buffer inline-block h-2.5 w-5 rounded-[2px] border border-dashed border-[#9C5B08]/70 dark:border-[#E6A94F]/70"
                 aria-hidden="true"
               />
               <span>Colchón del síndrome del estudiante</span>

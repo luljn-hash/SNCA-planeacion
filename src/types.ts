@@ -13,7 +13,7 @@ export type SimplicityLevel = 1 | 2 | 3; // 1 = sencilla y rápida, 2 = media, 3
 
 export type ZoomLevel = 'year' | 'quarter' | 'month' | 'week';
 
-export type ActiveView = 'timeline' | 'nodes' | 'action' | 'practice' | 'sheets';
+export type ActiveView = 'timeline' | 'nodes' | 'list' | 'action' | 'practice' | 'sheets';
 
 export interface TaskItem {
   id: string;

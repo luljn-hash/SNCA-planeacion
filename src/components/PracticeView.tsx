@@ -129,7 +129,7 @@ export function PracticeView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div
-          className="inline-flex rounded-md border border-[#E4E4E0] bg-white p-1"
+          className="inline-flex rounded-md border border-[#E4E4E0] bg-white p-1 dark:border-[#2A2F36] dark:bg-[#171A1F]"
           role="tablist"
           aria-label="Secciones de práctica"
         >
@@ -141,7 +141,7 @@ export function PracticeView({
             className={`whitespace-nowrap rounded px-4 py-1.5 text-sm font-medium transition-colors ${
               subTab === 'habitos'
                 ? 'bg-[#1D3E78] text-white'
-                : 'text-[#464642] hover:bg-[#F5F5F3]'
+                : 'text-[#464642] hover:bg-[#F5F5F3] dark:text-[#C8C8C0] dark:hover:bg-[#1E232B]'
             }`}
           >
             Hábitos ({habits.length})
@@ -154,7 +154,7 @@ export function PracticeView({
             className={`whitespace-nowrap rounded px-4 py-1.5 text-sm font-medium transition-colors ${
               subTab === 'lecturas'
                 ? 'bg-[#1D3E78] text-white'
-                : 'text-[#464642] hover:bg-[#F5F5F3]'
+                : 'text-[#464642] hover:bg-[#F5F5F3] dark:text-[#C8C8C0] dark:hover:bg-[#1E232B]'
             }`}
           >
             Lecturas ({readings.length})
@@ -180,10 +180,10 @@ export function PracticeView({
           {showHabitForm && (
             <form
               onSubmit={handleCreateHabit}
-              className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4E4E0] bg-white p-5 sm:grid-cols-12"
+              className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4E4E0] bg-white p-5 dark:border-[#2A2F36] dark:bg-[#171A1F] sm:grid-cols-12"
             >
               <div className="sm:col-span-5">
-                <label htmlFor="habit-title" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="habit-title" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Rutina o hábito
                 </label>
                 <input
@@ -193,18 +193,18 @@ export function PracticeView({
                   value={habitTitle}
                   onChange={(e) => setHabitTitle(e.target.value)}
                   placeholder="Ej. Escribir bitácora de taller (15 min)"
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] placeholder:text-[#8E8E87] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:placeholder:text-[#6E737B] dark:focus:border-[#5E93F0]"
                 />
               </div>
               <div className="sm:col-span-3">
-                <label htmlFor="habit-area" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="habit-area" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Área
                 </label>
                 <select
                   id="habit-area"
                   value={habitArea}
                   onChange={(e) => setHabitArea(e.target.value as HabitArea)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 >
                   {HABIT_AREAS.map((a) => (
                     <option key={a} value={a}>
@@ -214,14 +214,14 @@ export function PracticeView({
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="habit-freq" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="habit-freq" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Frecuencia
                 </label>
                 <select
                   id="habit-freq"
                   value={habitFreq}
                   onChange={(e) => setHabitFreq(e.target.value as HabitFrequency)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 >
                   <option value="diario">Diario</option>
                   <option value="3x semana">3x semana</option>
@@ -242,17 +242,17 @@ export function PracticeView({
                   value={habitNotes}
                   onChange={(e) => setHabitNotes(e.target.value)}
                   placeholder="Nota breve opcional (momento del día, disparador sencillo…)"
-                  className="w-full rounded-md border border-[#E4E4E0] px-3 py-1.5 text-xs focus:border-[#1D3E78] focus:outline-none"
+                  className="w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-1.5 text-xs text-[#141413] placeholder:text-[#8E8E87] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:placeholder:text-[#6E737B] dark:focus:border-[#5E93F0]"
                 />
               </div>
             </form>
           )}
 
-          <div className="overflow-hidden rounded-lg border border-[#E4E4E0] bg-white">
+          <div className="overflow-hidden rounded-lg border border-[#E4E4E0] bg-white dark:border-[#2A2F36] dark:bg-[#171A1F]">
             {habits.length === 0 ? (
               <div className="px-6 py-12 text-center">
-                <p className="text-sm font-medium text-[#141413]">Aún no hay hábitos registrados.</p>
-                <p className="mt-1 text-xs text-[#62625C]">
+                <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">Aún no hay hábitos registrados.</p>
+                <p className="mt-1 text-xs text-[#62625C] dark:text-[#9B9E96]">
                   Crea rutinas pequeñas de estudio, lectura o registro fotográfico para sostener el año.
                 </p>
               </div>
@@ -260,13 +260,13 @@ export function PracticeView({
               <div className="studio-scroll overflow-x-auto">
                 <table className="w-full min-w-[720px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E4E4E0] bg-[#FAFAFA] text-[11px] font-medium text-[#62625C]">
+                    <tr className="border-b border-[#E4E4E0] bg-[#FAFAFA] text-[11px] font-medium text-[#62625C] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#9B9E96]">
                       <th className="px-5 py-3">Hábito</th>
                       <th className="px-3 py-3 text-right">Racha</th>
                       {recentDates.map((d) => (
                         <th key={d} className="px-1.5 py-3 text-center font-mono tabular-nums">
                           <span className="block text-[10px] uppercase">{getDayShort(d)}</span>
-                          <span className={d === today ? 'font-semibold text-[#1D3E78]' : ''}>
+                          <span className={d === today ? 'font-semibold text-[#1D3E78] dark:text-[#8AB4F8]' : ''}>
                             {Number(d.slice(8, 10))}
                           </span>
                         </th>
@@ -274,20 +274,20 @@ export function PracticeView({
                       <th className="w-12 px-3 py-3" />
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4E4E0]">
+                  <tbody className="divide-y divide-[#E4E4E0] dark:divide-[#2A2F36]">
                     {habits.map((habit) => {
                       const doneSet = new Set(habit.completedDates);
                       const streak = computeHabitStreak(habit, today);
                       return (
-                        <tr key={habit.id} className="hover:bg-[#FAFAFA]/70">
+                        <tr key={habit.id} className="hover:bg-[#FAFAFA]/70 dark:hover:bg-[#1E232B]">
                           <td className="px-5 py-3.5">
-                            <p className="text-sm font-medium text-[#141413]">{habit.title}</p>
-                            <p className="text-xs text-[#62625C]">
+                            <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">{habit.title}</p>
+                            <p className="text-xs text-[#62625C] dark:text-[#9B9E96]">
                               {habit.area} · {habit.frequency}
                               {habit.notes ? ` · ${habit.notes}` : ''}
                             </p>
                           </td>
-                          <td className="px-3 py-3.5 text-right font-mono text-xs text-[#141413] tabular-nums">
+                          <td className="px-3 py-3.5 text-right font-mono text-xs text-[#141413] dark:text-[#F0F0EC] tabular-nums">
                             {streak} d
                           </td>
                           {recentDates.map((d) => {
@@ -301,10 +301,10 @@ export function PracticeView({
                                   aria-pressed={checked}
                                   className={`mx-auto flex h-7 w-7 items-center justify-center rounded border transition-colors focus-visible:outline-2 focus-visible:outline-[#1D3E78] ${
                                     checked
-                                      ? 'border-[#165B3F] bg-[#165B3F] text-white'
+                                      ? 'border-[#165B3F] bg-[#165B3F] text-white dark:border-[#2C8A61] dark:bg-[#1F7550]'
                                       : d === today
-                                      ? 'border-[#1D3E78]/60 bg-white hover:bg-[#EEF2F8]'
-                                      : 'border-[#E4E4E0] bg-white hover:bg-[#F5F5F3]'
+                                      ? 'border-[#1D3E78]/60 bg-white hover:bg-[#EEF2F8] dark:border-[#5E93F0]/60 dark:bg-[#0F1114] dark:hover:bg-[#1E2A3D]'
+                                      : 'border-[#E4E4E0] bg-white hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#0F1114] dark:hover:bg-[#1E232B]'
                                   }`}
                                 >
                                   {checked && <Check className="h-3.5 w-3.5" />}
@@ -317,7 +317,7 @@ export function PracticeView({
                               type="button"
                               onClick={() => onDeleteHabit(habit)}
                               aria-label={`Eliminar hábito "${habit.title}"`}
-                              className="rounded p-1.5 text-[#62625C] transition-colors hover:bg-[#FAEEEE] hover:text-[#9E2A2B]"
+                              className="rounded p-1.5 text-[#62625C] transition-colors hover:bg-[#FAEEEE] hover:text-[#9E2A2B] dark:text-[#9B9E96] dark:hover:bg-[#3A1E20] dark:hover:text-[#F07178]"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -336,10 +336,10 @@ export function PracticeView({
           {showReadingForm && (
             <form
               onSubmit={handleCreateReading}
-              className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4E4E0] bg-white p-5 sm:grid-cols-12"
+              className="grid grid-cols-1 gap-4 rounded-lg border border-[#E4E4E0] bg-white p-5 dark:border-[#2A2F36] dark:bg-[#171A1F] sm:grid-cols-12"
             >
               <div className="sm:col-span-5">
-                <label htmlFor="read-title" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-title" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Título del libro, ensayo o catálogo
                 </label>
                 <input
@@ -348,11 +348,11 @@ export function PracticeView({
                   required
                   value={rTitle}
                   onChange={(e) => setRTitle(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 />
               </div>
               <div className="sm:col-span-4">
-                <label htmlFor="read-author" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-author" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Autor/a
                 </label>
                 <input
@@ -360,18 +360,18 @@ export function PracticeView({
                   type="text"
                   value={rAuthor}
                   onChange={(e) => setRAuthor(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 />
               </div>
               <div className="sm:col-span-3">
-                <label htmlFor="read-cat" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-cat" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Categoría
                 </label>
                 <select
                   id="read-cat"
                   value={rCat}
                   onChange={(e) => setRCat(e.target.value as ReadingCategory)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 >
                   {READING_CATS.map((c) => (
                     <option key={c} value={c}>
@@ -381,7 +381,7 @@ export function PracticeView({
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="read-pages" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-pages" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Páginas
                 </label>
                 <input
@@ -390,18 +390,18 @@ export function PracticeView({
                   min={0}
                   value={rPages}
                   onChange={(e) => setRPages(Number(e.target.value))}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 font-mono text-sm tabular-nums focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 font-mono text-sm text-[#141413] tabular-nums focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 />
               </div>
               <div className="sm:col-span-4">
-                <label htmlFor="read-task" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-task" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Vincular a objetivo del proyecto
                 </label>
                 <select
                   id="read-task"
                   value={rLinkedTask}
                   onChange={(e) => setRLinkedTask(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:focus:border-[#5E93F0]"
                 >
                   <option value="">Sin vínculo específico</option>
                   {tasks.map((t) => (
@@ -412,7 +412,7 @@ export function PracticeView({
                 </select>
               </div>
               <div className="sm:col-span-4">
-                <label htmlFor="read-note" className="block text-xs font-medium text-[#62625C]">
+                <label htmlFor="read-note" className="block text-xs font-medium text-[#62625C] dark:text-[#9B9E96]">
                   Nota breve
                 </label>
                 <input
@@ -421,7 +421,7 @@ export function PracticeView({
                   value={rNote}
                   onChange={(e) => setRNote(e.target.value)}
                   placeholder="Capítulos prioritarios o pregunta guía"
-                  className="mt-1 w-full rounded-md border border-[#E4E4E0] px-3 py-2 text-sm focus:border-[#1D3E78] focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-[#E4E4E0] bg-white px-3 py-2 text-sm text-[#141413] placeholder:text-[#8E8E87] focus:border-[#1D3E78] focus:outline-none dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC] dark:placeholder:text-[#6E737B] dark:focus:border-[#5E93F0]"
                 />
               </div>
               <div className="flex items-end sm:col-span-2">
@@ -443,8 +443,8 @@ export function PracticeView({
                 onClick={() => setReadingFilter(st)}
                 className={`rounded-md border px-3 py-1.5 font-medium transition-colors ${
                   readingFilter === st
-                    ? 'border-[#141413] bg-[#141413] text-white'
-                    : 'border-[#E4E4E0] bg-white text-[#464642] hover:bg-[#F5F5F3]'
+                    ? 'border-[#141413] bg-[#141413] text-white dark:border-[#F0F0EC] dark:bg-[#F0F0EC] dark:text-[#0F1114]'
+                    : 'border-[#E4E4E0] bg-white text-[#464642] hover:bg-[#F5F5F3] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#C8C8C0] dark:hover:bg-[#1E232B]'
                 }`}
               >
                 {st === 'todas' ? 'Todas' : READING_STATUS_LABEL[st]}
@@ -453,9 +453,9 @@ export function PracticeView({
           </div>
 
           {filteredReadings.length === 0 ? (
-            <div className="rounded-lg border border-[#E4E4E0] bg-white px-6 py-12 text-center">
-              <BookOpen className="mx-auto h-6 w-6 text-[#62625C]" />
-              <p className="mt-2 text-sm font-medium text-[#141413]">
+            <div className="rounded-lg border border-[#E4E4E0] bg-white px-6 py-12 text-center dark:border-[#2A2F36] dark:bg-[#171A1F]">
+              <BookOpen className="mx-auto h-6 w-6 text-[#62625C] dark:text-[#9B9E96]" />
+              <p className="mt-2 text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">
                 No hay lecturas en esta categoría.
               </p>
             </div>
@@ -472,56 +472,56 @@ export function PracticeView({
                 return (
                   <article
                     key={book.id}
-                    className="flex flex-col rounded-lg border border-[#E4E4E0] bg-white p-5"
+                    className="flex flex-col rounded-lg border border-[#E4E4E0] bg-white p-5 dark:border-[#2A2F36] dark:bg-[#171A1F]"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <p className="text-[11px] text-[#62625C]">
+                        <p className="text-[11px] text-[#62625C] dark:text-[#9B9E96]">
                           {book.category} · {READING_STATUS_LABEL[book.status]}
                         </p>
-                        <h3 className="mt-1 font-serif text-lg font-semibold text-[#141413]">
+                        <h3 className="mt-1 font-serif text-lg font-semibold text-[#141413] dark:text-[#F0F0EC]">
                           {book.title}
                         </h3>
-                        <p className="text-xs text-[#464642]">{book.author}</p>
+                        <p className="text-xs text-[#464642] dark:text-[#C8C8C0]">{book.author}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => onDeleteReading(book)}
                         aria-label={`Eliminar lectura "${book.title}"`}
-                        className="rounded p-1.5 text-[#62625C] hover:bg-[#FAEEEE] hover:text-[#9E2A2B]"
+                        className="rounded p-1.5 text-[#62625C] hover:bg-[#FAEEEE] hover:text-[#9E2A2B] dark:text-[#9B9E96] dark:hover:bg-[#3A1E20] dark:hover:text-[#F07178]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
 
                     {book.keyQuote && (
-                      <blockquote className="mt-3 border-y border-[#E4E4E0] py-2 font-serif text-xs italic text-[#464642]">
+                      <blockquote className="mt-3 border-y border-[#E4E4E0] py-2 font-serif text-xs italic text-[#464642] dark:border-[#2A2F36] dark:text-[#C8C8C0]">
                         “{book.keyQuote}”
                       </blockquote>
                     )}
 
                     {book.quickNote && (
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#62625C]">
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#62625C] dark:text-[#9B9E96]">
                         {book.quickNote}
                       </p>
                     )}
 
                     {linkedTitle && (
-                      <p className="mt-2 text-xs text-[#1D3E78]">
+                      <p className="mt-2 text-xs text-[#1D3E78] dark:text-[#8AB4F8]">
                         Vinculada a: {linkedTitle}
                       </p>
                     )}
 
                     <div className="mt-auto pt-4">
-                      <div className="flex items-center justify-between text-xs text-[#62625C] tabular-nums">
+                      <div className="flex items-center justify-between text-xs text-[#62625C] dark:text-[#9B9E96] tabular-nums">
                         <span>
                           {book.pagesRead} / {book.pagesTotal || '—'} pág.
                         </span>
                         <span>{pct}%</span>
                       </div>
-                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#EFEFEB]">
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#EFEFEB] dark:bg-[#2A2F36]">
                         <div
-                          className="h-full rounded-full bg-[#1D3E78] transition-all"
+                          className="h-full rounded-full bg-[#1D3E78] transition-all dark:bg-[#5E93F0]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -543,7 +543,7 @@ export function PracticeView({
                                 updatedAt: new Date().toISOString(),
                               });
                             }}
-                            className="rounded border border-[#E4E4E0] bg-white px-2 py-1 text-xs text-[#141413]"
+                            className="rounded border border-[#E4E4E0] bg-white px-2 py-1 text-xs text-[#141413] dark:border-[#2A2F36] dark:bg-[#0F1114] dark:text-[#F0F0EC]"
                           >
                             <option value="por_leer">Por leer</option>
                             <option value="leyendo">Leyendo</option>
@@ -567,7 +567,7 @@ export function PracticeView({
                                 updatedAt: new Date().toISOString(),
                               });
                             }}
-                            className="rounded border border-[#E4E4E0] bg-white px-2.5 py-1 font-mono text-[11px] text-[#464642] hover:border-[#1D3E78] hover:text-[#1D3E78]"
+                            className="rounded border border-[#E4E4E0] bg-white px-2.5 py-1 font-mono text-[11px] text-[#464642] hover:border-[#1D3E78] hover:text-[#1D3E78] dark:border-[#2A2F36] dark:bg-[#1C2026] dark:text-[#C8C8C0] dark:hover:border-[#5E93F0] dark:hover:text-[#8AB4F8]"
                           >
                             +20 pág.
                           </button>
@@ -578,7 +578,7 @@ export function PracticeView({
                             href={book.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-[#1D3E78] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs text-[#1D3E78] hover:underline dark:text-[#8AB4F8]"
                           >
                             <span>Fuente</span>
                             <ExternalLink className="h-3 w-3" />

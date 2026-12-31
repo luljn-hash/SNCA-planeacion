@@ -18,13 +18,13 @@ export function SignedOutLanding({
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F5F3] text-[#141413]">
-      <header className="border-b border-[#E4E4E0] bg-white">
+    <div className="flex min-h-screen flex-col bg-[#F5F5F3] text-[#141413] dark:bg-[#0F1114] dark:text-[#F0F0EC]">
+      <header className="border-b border-[#E4E4E0] bg-white dark:border-[#282B30] dark:bg-[#17191C]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
-          <span className="font-serif text-lg font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0">
+          <span className="font-serif text-lg font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0 dark:text-[#F0F0EC]">
             Cuaderno de Exposición
           </span>
-          <span className="hidden text-xs text-[#62625C] sm:inline whitespace-nowrap shrink-0">
+          <span className="hidden text-xs text-[#62625C] sm:inline whitespace-nowrap shrink-0 dark:text-[#A1A19A]">
             Planificación curatorial · Programa educativo · Google Sheets
           </span>
         </div>
@@ -33,13 +33,13 @@ export function SignedOutLanding({
       <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-12 lg:py-16">
         <div className="grid w-full grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
           <section className="flex flex-col justify-center lg:col-span-6">
-            <p className="text-xs font-medium tracking-wider text-[#62625C] uppercase">
+            <p className="text-xs font-medium tracking-wider text-[#62625C] uppercase dark:text-[#A1A19A]">
               Sincronización bidireccional con Google Sheets
             </p>
-            <h1 className="mt-4 font-serif text-4xl leading-[1.12] font-semibold tracking-tight text-[#141413] sm:text-5xl">
+            <h1 className="mt-4 font-serif text-4xl leading-[1.12] font-semibold tracking-tight text-[#141413] sm:text-5xl dark:text-[#F0F0EC]">
               Del proceso en taller a la sala de exposición.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#464642]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#464642] dark:text-[#C5C5BE]">
               Organiza un proyecto artístico complejo ligado a un programa educativo: visualiza todo el año por niveles de zoom, mapea dependencias en nodos, ajusta fechas ante el síndrome del estudiante y sincroniza cada cambio ida y vuelta con tu propia hoja de Google Sheets.
             </p>
 
@@ -80,7 +80,7 @@ export function SignedOutLanding({
               <button
                 type="button"
                 onClick={onContinueLocal}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1D3E78] underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-[#1D3E78]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1D3E78] underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-[#1D3E78] dark:text-[#7CA2E8]"
               >
                 <span>Abrir espacio vacío en este navegador</span>
                 <ArrowRight className="h-4 w-4" />
@@ -90,45 +90,45 @@ export function SignedOutLanding({
             {notice && (
               <p
                 role="alert"
-                className="mt-4 max-w-lg rounded-md border border-[#9E2A2B]/25 bg-[#FAEEEE] px-4 py-3 text-sm text-[#9E2A2B]"
+                className="mt-4 max-w-lg rounded-md border border-[#9E2A2B]/25 bg-[#FAEEEE] px-4 py-3 text-sm text-[#9E2A2B] dark:border-[#E47777]/35 dark:bg-[#2F1B1D] dark:text-[#F09A9A]"
               >
                 {notice}
               </p>
             )}
 
-            <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[#E4E4E0] pt-6 sm:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[#E4E4E0] pt-6 sm:grid-cols-2 dark:border-[#282B30]">
               <div className="flex items-start gap-3">
-                <Table2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78]" />
+                <Table2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78] dark:text-[#7CA2E8]" />
                 <div>
-                  <p className="text-sm font-medium text-[#141413]">Acceso exclusivo a Google Sheets</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C]">
+                  <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">Acceso exclusivo a Google Sheets</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C] dark:text-[#96968E]">
                     Crea una hoja nueva o vincula una existente con 4 pestañas: Tareas, Habitos, Lecturas y Programa.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CalendarRange className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78]" />
+                <CalendarRange className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78] dark:text-[#7CA2E8]" />
                 <div>
-                  <p className="text-sm font-medium text-[#141413]">Cronograma flexible con zoom</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C]">
+                  <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">Cronograma flexible con zoom</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C] dark:text-[#96968E]">
                     Alterna entre año, trimestre, mes y semana, con modo de compresión de fechas a la mitad.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78]" />
+                <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78] dark:text-[#7CA2E8]" />
                 <div>
-                  <p className="text-sm font-medium text-[#141413]">Nodos y listas de acción</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C]">
+                  <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">Nodos y listas de acción</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C] dark:text-[#96968E]">
                     Separa tareas listas para hacer hoy de las que dependen de otros hitos, y filtra lo más sencillo.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78]" />
+                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#1D3E78] dark:text-[#7CA2E8]" />
                 <div>
-                  <p className="text-sm font-medium text-[#141413]">Hábitos y lecturas vinculadas</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C]">
+                  <p className="text-sm font-medium text-[#141413] dark:text-[#F0F0EC]">Hábitos y lecturas vinculadas</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#62625C] dark:text-[#96968E]">
                     Sostiene rutinas de taller y conecta bibliografía teórica o pedagógica con cada objetivo.
                   </p>
                 </div>
@@ -137,7 +137,7 @@ export function SignedOutLanding({
           </section>
 
           <figure className="flex flex-col justify-center lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E4E4E0] bg-white">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E4E4E0] bg-white dark:border-[#282B30] dark:bg-[#17191C]">
               {!imgFailed ? (
                 <img
                   src={studioDeskImg}
@@ -147,15 +147,15 @@ export function SignedOutLanding({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-[#EBEBE7] p-8 text-center">
-                  <CalendarRange className="h-10 w-10 text-[#1D3E78]" />
-                  <p className="mt-3 font-serif text-lg text-[#141413]">
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[#EBEBE7] p-8 text-center dark:bg-[#1A1D22]">
+                  <CalendarRange className="h-10 w-10 text-[#1D3E78] dark:text-[#7CA2E8]" />
+                  <p className="mt-3 font-serif text-lg text-[#141413] dark:text-[#F0F0EC]">
                     Archivo de planificación curatorial
                   </p>
                 </div>
               )}
             </div>
-            <figcaption className="mt-2.5 text-xs text-[#62625C]">
+            <figcaption className="mt-2.5 text-xs text-[#62625C] dark:text-[#96968E]">
               Fig. 1 · Mesa de investigación, planos de sala y seguimiento de programa educativo.
             </figcaption>
           </figure>
